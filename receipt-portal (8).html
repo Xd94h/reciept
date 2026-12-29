@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manual Entry Portal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+:root{--g:#5cf52a;--tx:#f1f5ff;--mu:#a9b8d8;--ln:#2a5a8c66;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#030b1a;color:var(--tx);font:14px/1.55 Poppins,system-ui,sans-serif}h1,h2,h3,p{margin:0}p,.mu{color:var(--mu)}
+svg{width:20px;height:20px;fill:none;stroke:var(--g);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:10px;padding:10px 16px;background:#0b1d38;color:var(--tx);font:600 14px Poppins,system-ui,sans-serif}button:hover{filter:brightness(1.2)}:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.green,.go{border:0;background:linear-gradient(90deg,#6dfa25,#2cf57a);color:#04140a}.green svg,.go svg{stroke:#04140a}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 22px;background:#06142a;border-bottom:1px solid var(--ln)}.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px}.brand svg{width:38px;height:38px}.brand b{color:var(--g)}
+nav{display:flex;margin:auto;flex-wrap:wrap}nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0}nav .on{color:var(--g);border-bottom-color:var(--g)}.pill{background:#0b1d38;border:1px solid var(--ln);border-radius:12px;padding:8px 14px;font-weight:600;display:inline-flex;gap:8px}
+.wrap{max-width:1210px;margin:auto;padding:22px 16px}.title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}.title h1{font-size:22px}
+.shell{display:grid;grid-template-columns:284px minmax(0,1fr);gap:18px;align-items:start}
+.card,.box,#out,.side{background:#081a33;border:1px solid var(--ln);border-radius:14px;overflow:hidden;box-shadow:0 10px 28px #0007;margin-bottom:18px}
+.hd{padding:16px 20px;background:linear-gradient(100deg,#0a1f3d,#0b4386)}.hd h2,.hd h3{display:flex;gap:10px;align-items:center;font-size:17px}.bd,.box,#out{padding:20px}
+.side .hd{padding:11px 16px}.side button{width:100%;justify-content:flex-start;border:0;border-bottom:1px solid var(--ln);border-left:3px solid transparent;border-radius:0;background:none;padding:10px 18px;gap:16px}.side .on{border-left-color:var(--g);background:linear-gradient(90deg,#0d4a3a,#0a2444)}
+.view{display:none}.view.on{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stats .card{padding:16px}.stats b{display:block;font-size:24px;color:var(--g)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;margin-bottom:6px}label em{color:#ff4d5e}select{padding:10px;border-radius:10px;background:#061428;color:var(--tx);border:1px solid var(--ln)}input[type=color]{width:48px;height:38px;padding:2px}input[type=checkbox]{width:auto}input,textarea{width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:10px;background:#061428;color:var(--tx);font:inherit}input[readonly]{color:var(--mu)}
+.sec{display:flex;gap:10px;align-items:center;border-top:1px solid var(--ln);margin:20px 0 14px;padding-top:16px;font-size:16px}.go{width:100%;margin-top:20px;padding:14px;font-size:15px}
+#out{display:none}canvas{width:100%;display:block;background:#fff;border-radius:8px;touch-action:none}.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}.row input[type=range]{flex:1;min-width:140px;accent-color:var(--g)}.row label{margin:0}#note{color:var(--g)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}ol{margin:0;padding-left:18px}li{margin:6px 0}
+.modal{display:none;position:fixed;inset:0;background:#010611dd;overflow:auto;padding:16px;z-index:5}.box{max-width:1100px;margin:auto}
+#login{min-height:100vh;display:grid;place-items:center;padding:16px}#login .cols{width:min(860px,100%);align-items:center}#login label{margin-top:14px}#err{color:#ff6b78;min-height:22px;margin-top:8px}
+body:not(.in) #app{display:none}body.in #login{display:none}
+@media(max-width:850px){.shell,.cols,.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav{order:5;width:100%}}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar label{display:flex;gap:8px;align-items:center}.scroll{overflow-x:auto;margin-bottom:10px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--ln)}th{background:#0a2147;cursor:pointer;white-space:nowrap}td{background:#0e2745}.badge{background:#dff0ff;color:#06639b;border-radius:99px;padding:4px 12px;font-size:12px}td button{display:flex;width:100%;margin:3px 0;padding:6px 10px;font-size:12px}td .slip{background:#dcfce7;color:#067a46}
+@media print{body{background:#fff}header,aside,.title,.bar,.hd,#v-hist p,th:last-child,td:last-child{display:none!important}.shell{display:block}.card,td,th{background:#fff!important;color:#000;box-shadow:none}}
+.wrap{max-width:1700px}.scroll{overflow:visible}table{table-layout:auto}th,td{white-space:normal;overflow-wrap:anywhere;padding:10px 7px;vertical-align:middle}th{white-space:normal;overflow-wrap:normal}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{margin-bottom:12px}}
+</style></head><body>
+<div id="login"><div class="cols"><div><div class="brand"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10h4M7 14h10"/></svg><span>MANUAL <b>ENTRY</b></span></div><h1>Service entry portal</h1><p>Sign in to create and share customer receipts.</p><ol><li>Quick applicant entry</li><li>JPEG and PDF receipts</li><li>WhatsApp sharing</li></ol></div>
+<form class="card" id="lf"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-9 15-9 16 0"/></svg>Admin Login</h3><p>Enter your login details.</p></div><div class="bd"><label for="u">Login ID</label><input id="u" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><label><input type="checkbox" id="rem"> Remember me</label><div id="err" role="alert"></div><button class="go"><svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M14 8l5 4-5 4M19 12H9"/></svg>Log In</button></div></form></div></div>
+<div id="app"><header><div class="brand"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10h4M7 14h10"/></svg><span>MANUAL <b>ENTRY</b></span></div><nav><button data-v="home"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dashboard</button><button data-v="new"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>New Entry</button><button data-v="hist"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg>Receipts</button><button data-v="help"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9a2.5 2.5 0 115 1c-2 1-2.5 1.5-2.5 3M12 17h.1"/></svg>Help</button></nav><span class="pill">Fee ₹350</span><span class="pill"><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-9 15-9 16 0"/></svg>Admin</span><button class="green" data-act="logout"><svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M14 8l5 4-5 4M19 12H9"/></svg>Log Out</button></header>
+<div class="wrap"><div class="title"><div><h1>Manual Entry Portal</h1><p>Manage applicant entries and receipts in one place.</p></div><span class="pill" id="clock"></span></div>
+<div class="shell"><aside>
+<div class="side"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Entry Management</h3></div><button data-v="home"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dashboard</button><button data-v="new"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>New Entry</button><button data-v="hist"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg>Receipts</button><button data-v="help"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9a2.5 2.5 0 115 1c-2 1-2.5 1.5-2.5 3M12 17h.1"/></svg>Help</button></div>
+<div class="side"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16z"/></svg>Receipt Tools</h3></div><button id="gear"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z"/></svg>Default Message</button><button data-act="editor"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16z"/></svg>Edit Receipt</button></div>
+<div class="side"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-9 15-9 16 0"/></svg>Account</h3></div><button data-act="logout"><svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M14 8l5 4-5 4M19 12H9"/></svg>Log Out</button></div>
+</aside><main>
+<section class="view" id="v-home"><div class="stats"><div class="card">Receipts created<b id="cnt">0</b></div><div class="card">Fee total<b id="sum">₹0</b></div><div class="card">With email<b id="mails">0</b></div><div class="card">Last entry<b id="last">—</b></div></div>
+<div class="cols"><div class="card"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Quick Actions</h3></div><div class="bd"><button class="green" data-v="new"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>New Entry</button> <button data-v="hist"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg>View Receipts</button> <button data-act="editor"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16z"/></svg>Edit Receipt</button></div></div>
+<div class="card"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9a2.5 2.5 0 115 1c-2 1-2.5 1.5-2.5 3M12 17h.1"/></svg>How It Works</h3></div><div class="bd"><ol><li>Fill in the applicant details.</li><li>Check the receipt preview.</li><li>Download it or send it on WhatsApp.</li></ol></div></div></div>
+<div class="card"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg>Recent Receipts</h3><p>Your latest saved entries.</p></div><div class="bd" id="recent"><p>No receipts yet.</p></div></div></section>
+<section class="view" id="v-new"><div class="card"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10h4M7 14h10"/></svg>New Applicant Entry</h3><p>Fields marked * are required.</p></div><form id="f" class="bd" autocomplete="off"><div class="grid">
+<div><label>Full Name <em>*</em></label><input id="name" autocomplete="off" autocorrect="off" spellcheck="false" required placeholder="Enter full name"></div><div><label>Aadhaar Number <em>*</em></label><input id="aad" autocomplete="off" autocorrect="off" spellcheck="false" required inputmode="numeric" maxlength="14" pattern="[0-9 ]{{12,14}}" placeholder="12 digits (receipt shows last 4)"></div><div><label>Mobile (WhatsApp) <em>*</em></label><input id="mob" autocomplete="off" autocorrect="off" spellcheck="false" required inputmode="numeric" pattern="[6-9][0-9]{{9}}" maxlength="10" placeholder="10 digit number"></div><div><label>Email Address (Optional)</label><input id="email" autocomplete="off" autocorrect="off" spellcheck="false" type="email" placeholder="you@example.com"></div><div><label>Fee (₹) <em>*</em></label><input id="fee" type="number" min="0" step="any" required value="350" autocomplete="off"></div></div>
+<p class="sec">Receipt text such as purpose and status can be changed in Edit Receipt.</p><button class="go"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span id="feebtn">Submit Application (₹350)</span></button></form></div>
+<div id="out"><canvas id="prev"></canvas><div class="row"><button id="jpg">Download JPEG</button><button id="pdf">Download PDF</button><button class="green" id="wa">Send on WhatsApp</button></div><div id="note"></div></div></section>
+<section class="view" id="v-hist"><div class="card"><div class="hd"><h3>Mobile Update Status</h3></div><div class="bd">
+<div class="bar"><span><button data-x="copy">Copy</button> <button data-x="xlsx">Excel</button> <button data-x="csv">CSV</button> <button data-x="pdf">PDF</button></span><label>Search: <input id="q" type="search" autocomplete="off"></label></div>
+<div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="rows"></tbody></table></div><p>Entries are saved in this browser on this PC. Export regularly to keep a backup.</p></div></div>
+<input type="file" id="ackf" accept="image/*,application/pdf" hidden></section>
+<section class="view" id="v-help"><div class="card"><div class="hd"><h3><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9a2.5 2.5 0 115 1c-2 1-2.5 1.5-2.5 3M12 17h.1"/></svg>Help</h3></div><div class="bd"><ol><li>Aadhaar must have 12 digits. Only the last 4 are printed.</li><li>For WhatsApp, paste or attach the receipt image in the chat.</li><li>This receipt is a private service slip, not a UIDAI acknowledgement.</li></ol></div></div></section>
+</main></div></div></div>
+
+<div class="modal" id="set"><div class="box"><div class="row"><button data-tab="m">1. Default Message</button><button data-tab="e">2. Edit Receipt</button><button id="close">✖ Close</button></div>
+<div id="tm"><p><code>{name}</code> is replaced with the customer name.</p><textarea id="msg" rows="5"></textarea><div class="row"><button id="smsg">Save Message</button></div></div>
+<div id="te" style="display:none"><div class="row"><button id="addT">Add Text</button><select id="addF"><option value="">Add customer field…</option><option value="name">Name</option><option value="aad">Aadhaar (masked)</option><option value="mob">Mobile</option><option value="email">Email</option><option value="time">Time</option></select><button id="addI">Add Image</button><button id="addB">Background Image</button><button id="noB">Remove Background</button><label>Background colour</label><input type="color" id="bcol"></div>
+<div class="row"><input id="txt" placeholder="Select a text to edit it here" disabled><label>Colour</label><input type="color" id="col"><label><input type="checkbox" id="bold" style="width:auto"> Bold</label><button id="up">Bring Forward</button><button id="down">Send Back</button><button id="del">Delete</button></div>
+<div class="row"><label>Size</label><input type="range" id="size" min="10" max="1228"><label>Rotate</label><input type="range" id="rot" min="-180" max="180"></div>
+<canvas id="ed"></canvas><div class="row"><button class="green" id="save">Save Design</button><button id="exp">Export Design</button><button id="imp">Import Design</button><button id="reset">Reset</button></div>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="bfile" accept="image/*" hidden><input type="file" id="pfile" accept=".mep,application/json" hidden></div></div></div>
+<script>
+const $=id=>document.getElementById(id),W=1228,H=545,TOP=48,S=3;
+const DEF="Hello {name},\nWe received your request. We'll be in touch with you soon.";
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let message=get('msg',DEF),draft=[],sel=null,data=null;
+const cache={};
+function img(src,cb){if(!cache[src]){const i=new Image();i.src=src;cache[src]=i}const i=cache[src];if(!i.complete&&cb)i.addEventListener('load',cb,{once:true});return i}
+const ICON='data:image/png;base64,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';
+const T=(text,x,y,o)=>({type:'text',text,x,y,size:22,rot:0,color:'#000000',bold:true,a:'left',...o}),F=(key,x,y)=>T('',x,y,{type:'field',key});
+const defaults=()=>[T('Name -',80,98),T('Aadhaar No. -',80,153),T('Submitted Documents - N/A',80,208),T('Purpose - Mobile Number Change',80,263),T('Remark - Pending..',80,318),T('Mobile -',552,174),T('Email -',552,229),T('Time -',836,93),
+{type:'image',src:ICON,x:540,y:345,size:41,rot:0},T('- 9975979622',565,354,{size:28,color:'#ffee00',stroke:true}),F('name',162,98),F('aad',228,153),F('mob',647,174),F('email',635,229),F('time',914,93)];
+let layers=get('design2',null)||defaults().concat(get('layers',[])),bg=get('bg2',{color:'#ffffff',src:''});
+const sample={name:'Customer Name',aad:'XXXX XXXX 0000',mob:'0000000000',email:'email@example.com',time:'DD/MM/YYYY HH:MM:SS'};
+const textOf=(l,d)=>l.type==='field'?String((d||sample)[l.key]||''):l.text;
+function box(c,l,d){if(l.type==='image'){const i=img(l.src),h=l.size*(i.height/i.width||1);return[-l.size/2,-h/2,l.size,h]}
+c.font=`${l.bold===false?'':'bold '}${l.size}px 'EB Garamond',Garamond,'Times New Roman',serif`;const w=c.measureText(textOf(l,d)).width;
+return l.a==='left'?[0,-l.size*.85,w,l.size*1.15]:[-w/2,-l.size*.6,w,l.size*1.2]}
+function render(cv,list,d,mark,back=bg){cv.width=W*S;cv.height=H*S;const c=cv.getContext('2d');c.scale(S,S);c.imageSmoothingQuality='high';const again=()=>render(cv,list,d,mark,back);
+c.fillStyle=back.color;c.fillRect(0,0,W,H);if(back.src){const i=img(back.src,again);if(i.complete)c.drawImage(i,0,0,W,H)}
+c.save();c.translate(0,TOP);
+for(const l of list){c.save();c.translate(l.x,l.y);c.rotate(l.rot*Math.PI/180);const[x,y,w,h]=box(c,l,d);
+if(l.type==='image'){const i=img(l.src,again);if(i.complete)c.drawImage(i,x,y,w,h)}else{c.fillStyle=l.color||'#000';c.textAlign=l.a==='left'?'left':'center';c.textBaseline=l.a==='left'?'alphabetic':'middle';if(l.stroke){c.lineWidth=4;c.strokeStyle='#000';c.strokeText(textOf(l,d),0,0)}c.fillText(textOf(l,d),0,0)}
+if(l===mark){c.strokeStyle='#2563eb';c.lineWidth=1;c.setLineDash([6,4]);c.strokeRect(x,y,w,h)}c.restore()}
+c.restore();
+c.fillStyle='#fff';c.fillRect(70,H-26,600,20);c.font='13px Arial';c.fillStyle='#555';c.textAlign='left';c.textBaseline='alphabetic';c.fillText('Private service request slip. This is not an official UIDAI acknowledgement.',80,H-11)}
+const two=n=>String(n).padStart(2,'0');
+$('f').onsubmit=e=>{e.preventDefault();const t=new Date(),a=$('aad').value.replace(/\D/g,'');if(a.length!==12)return alert('Aadhaar must have 12 digits');
+data={name:$('name').value.trim(),aad:'XXXX XXXX '+a.slice(-4),mob:$('mob').value,email:$('email').value.trim(),
+time:`${two(t.getDate())}/${two(t.getMonth()+1)}/${t.getFullYear()} ${two(t.getHours())}:${two(t.getMinutes())}:${two(t.getSeconds())}`};
+$('out').style.display='block';$('note').textContent='';render($('prev'),layers,data);$('out').scrollIntoView({behavior:'smooth'})};
+const fname=x=>'receipt-'+data.name.replace(/\W+/g,'_')+x;
+function down(blob,n){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const bytes=()=>Uint8Array.from(atob($('prev').toDataURL('image/jpeg',1).split(',')[1]),c=>c.charCodeAt(0));
+$('jpg').onclick=()=>down(new Blob([bytes()],{type:'image/jpeg'}),fname('.jpg'));
+$('pdf').onclick=()=>{const j=bytes(),enc=new TextEncoder(),parts=[],off=[];let n=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);n+=b.length};
+const obj=(i,head,stream)=>{off[i]=n;add(`${i} 0 obj\n${head}\n`);if(stream){add('stream\n');add(stream);add('\nendstream\n')}add('endobj\n')};
+const pw=W*.75,ph=H*.75,cs=`q ${pw} 0 0 ${ph} 0 0 cm /I Do Q`;add('%PDF-1.4\n');
+obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`);
+obj(4,`<</Type/XObject/Subtype/Image/Width ${W*S}/Height ${H*S}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>`,j);obj(5,`<</Length ${cs.length}>>`,cs);
+const x=n;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<6;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');add(`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+down(new Blob(parts,{type:'application/pdf'}),fname('.pdf'))};
+$('wa').onclick=()=>{const text=message.replace(/\{name\}|\(Customer name\)/gi,data.name),url=`https://wa.me/91${data.mob}?text=${encodeURIComponent(text)}`;
+window.open(url,'_blank');const png=new Promise(r=>$('prev').toBlob(r,'image/png'));
+const manual=()=>{down(new Blob([bytes()],{type:'image/jpeg'}),fname('.jpg'));$('note').textContent='Image downloaded. Attach it in the WhatsApp chat.'};
+try{navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(()=>$('note').textContent='Image copied. Paste it (Ctrl+V) in the WhatsApp chat and send.',manual)}catch{manual()}};
+const tab=e=>{$('tm').style.display=e==='m'?'block':'none';$('te').style.display=e==='e'?'block':'none';if(e==='e')draw()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('gear').onclick=()=>{$('set').style.display='block';$('msg').value=message;draft=structuredClone(layers);draftBg={...bg};$('bcol').value=bg.color;pick(null);tab('m')};
+$('close').onclick=()=>$('set').style.display='none';
+$('smsg').onclick=()=>{message=$('msg').value;alert(put('msg',message)?'Message saved':'Could not save in this browser')};
+let draftBg={...bg};
+const draw=()=>render($('ed'),draft,sample,sel,draftBg);
+function pick(l){sel=l;$('txt').value=l&&l.type==='text'?l.text:'';$('txt').disabled=!(l&&l.type==='text');if(l){$('size').value=l.size;$('rot').value=l.rot;$('col').value=l.color||'#000000';$('bold').checked=l.bold!==false}draw()}
+function add(o){const l={x:W/2,y:H/2,rot:0,...o};draft.push(l);pick(l)}
+const read=(e,cb)=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);e.target.value=''};
+$('addT').onclick=()=>add({type:'text',text:'New text',size:26,color:'#000000',bold:true});
+$('addF').onchange=e=>{if(e.target.value)add({type:'field',key:e.target.value,size:22,color:'#000000',bold:true,a:'left'});e.target.value=''};
+$('addI').onclick=()=>$('file').click();$('file').onchange=e=>read(e,src=>{img(src).onload=()=>add({type:'image',src,size:200})});
+$('addB').onclick=()=>$('bfile').click();$('bfile').onchange=e=>read(e,src=>{draftBg.src=src;img(src,draw);draw()});
+$('noB').onclick=()=>{draftBg.src='';draw()};$('bcol').oninput=e=>{draftBg.color=e.target.value;draw()};
+const edit=(id,key,val)=>$(id).oninput=e=>{if(sel){sel[key]=val(e.target);draw()}};
+edit('txt','text',t=>t.value);edit('size','size',t=>+t.value);edit('rot','rot',t=>+t.value);edit('col','color',t=>t.value);edit('bold','bold',t=>t.checked);
+const move=n=>{const i=draft.indexOf(sel),j=i+n;if(i<0||j<0||j>=draft.length)return;draft.splice(i,1);draft.splice(j,0,sel);draw()};
+$('up').onclick=()=>move(1);$('down').onclick=()=>move(-1);
+$('del').onclick=()=>{draft=draft.filter(l=>l!==sel);pick(null)};
+$('reset').onclick=()=>{if(!confirm('Restore the default receipt design?'))return;draft=defaults();draftBg={color:'#ffffff',src:''};$('bcol').value=draftBg.color;pick(null)};
+function commit(){layers=structuredClone(draft);bg={...draftBg};const ok=[put('design2',layers),put('bg2',bg)].every(Boolean);if(data)render($('prev'),layers,data);return ok}
+$('save').onclick=()=>alert(commit()?'Receipt design saved':'Could not save in this browser. Use Export to keep a copy.');
+$('exp').onclick=()=>down(new Blob([JSON.stringify({app:'manual-entry-portal',v:1,layers:draft,bg:draftBg,message})],{type:'application/json'}),'receipt-design.mep');
+$('imp').onclick=()=>$('pfile').click();
+const isImg=v=>typeof v==='string'&&v.startsWith('data:image/');
+const valid=l=>l&&[l.x,l.y,l.size,l.rot].every(Number.isFinite)&&(l.type==='image'?isImg(l.src):l.type==='text'?typeof l.text==='string':l.type==='field'&&l.key in sample);
+$('pfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());
+if(o.app!=='manual-entry-portal'||!Array.isArray(o.layers)||!o.layers.every(valid)||!o.bg||!(o.bg.src===''||isImg(o.bg.src)))throw 0;
+if(!confirm('Replace the current design and message with this file?'))return;draft=o.layers;draftBg={color:String(o.bg.color),src:o.bg.src};if(typeof o.message==='string'){message=o.message;$('msg').value=message;put('msg',message)}
+$('bcol').value=draftBg.color;const ok=commit();pick(null);alert(ok?'Design imported':'Imported, but this browser could not save it. Keep the file.')}catch{alert('This is not a valid design file from this portal.')}};
+let drag=null;const pos=e=>{const r=$('ed').getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height-TOP]};
+$('ed').onpointerdown=e=>{const[x,y]=pos(e),c=$('ed').getContext('2d');const hit=[...draft].reverse().find(l=>{const[bx,by,w,h]=box(c,l),a=-l.rot*Math.PI/180,dx=x-l.x,dy=y-l.y,u=dx*Math.cos(a)-dy*Math.sin(a),v=dx*Math.sin(a)+dy*Math.cos(a);return u>=bx&&u<=bx+w&&v>=by&&v<=by+h});
+pick(hit||null);if(hit){drag=[x-hit.x,y-hit.y];$('ed').setPointerCapture(e.pointerId)}};
+$('ed').onpointermove=e=>{if(drag&&sel){const[x,y]=pos(e);sel.x=x-drag[0];sel.y=y-drag[1];draw()}};
+$('ed').onpointerup=()=>drag=null;
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const hist=[];
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v&&!x.closest('main')))}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+const session=v=>{try{v===undefined?0:sessionStorage.setItem('in',v);return sessionStorage.getItem('in')}catch{return null}};
+const remember=v=>{try{v===undefined?0:localStorage.setItem('remember',v);return localStorage.getItem('remember')}catch{return null}};
+if(session()==='1'||remember()==='1')document.body.classList.add('in');
+$('lf').onsubmit=e=>{e.preventDefault();if($('u').value==='admin'&&$('pw').value==='admin'){session('1');remember($('rem').checked?'1':'0');document.body.classList.add('in');$('lf').reset();$('err').textContent=''}else $('err').textContent='Wrong login ID or password.'};
+document.querySelectorAll('[data-act=logout]').forEach(b=>b.onclick=()=>{session('0');remember('0');location.reload()});
+document.querySelectorAll('[data-act=editor]').forEach(b=>b.onclick=()=>{$('gear').click();tab('e')});
+const tick=()=>$('clock').textContent=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});tick();setInterval(tick,30000);
+function open_(d){data=d;$('note').textContent='';$('out').style.display='block';render($('prev'),layers,d);show('new');$('out').scrollIntoView()}
+function fill(box,items){box.textContent='';for(const d of items){const row=document.createElement('div'),t=document.createElement('span'),btn=document.createElement('button');row.className='item';t.textContent=d.name+' | '+d.time;btn.textContent='Open';btn.onclick=()=>open_(d);row.append(t,btn);box.append(row)}}
+const db=new Promise((ok,no)=>{const r=indexedDB.open('mep',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const fail=()=>alert('Could not save entries on this PC. Export a CSV to keep a copy.');
+function persist(){db.then(x=>{const t=x.transaction('kv','readwrite');t.objectStore('kv').put(hist.map(({full,...d})=>d),'hist');t.onabort=fail}).catch(fail)}
+function refresh(){$('cnt').textContent=hist.length;$('sum').textContent='₹'+hist.reduce((t,d)=>t+(d.fee??20),0);$('mails').textContent=hist.filter(d=>d.email).length;$('last').textContent=hist.length?hist[0].time.slice(11,16):'—';
+if(hist.length)fill($('recent'),hist.slice(0,5));else $('recent').textContent='No receipts yet.';table()}
+const submit=$('f').onsubmit;let ready=false;
+$('f').onsubmit=e=>{e.preventDefault();if(!ready)return alert('Saved entries are still loading. Please try again.');const before=data;submit(e);if(data===before)return;data.status='Pending';data.fee=+$('fee').value;data.full=$('aad').value.replace(/\D/g,'');hist.unshift(data);persist();refresh();$('fee').value=350;label()};
+const label=()=>$('feebtn').textContent='Submit Application (₹'+($('fee').value||0)+')';$('fee').oninput=label;
+const COLS=['SNo.','Full Name','Aadhaar No.','Mobile No.','Email ID','Created On','Status','Fee (₹)'];
+let sortBy=0,dir=1,ackFor=null;
+const vals=d=>[hist.length-hist.indexOf(d),d.name,d.aad,d.mob,d.email,d.time,d.status,d.fee??20];
+const stamp=t=>t.replace(/(\d+)\/(\d+)\/(\d+)/,'$3-$2-$1');
+function visible(){const q=$('q').value.toLowerCase(),key=d=>sortBy===5?stamp(d.time):vals(d)[sortBy];
+return hist.filter(d=>vals(d).join(' ').toLowerCase().includes(q)).sort((a,b)=>dir*String(key(a)).localeCompare(String(key(b)),undefined,{numeric:true}))}
+function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function table(){const body=$('rows');body.textContent='';const list=visible();if(!list.length)el('td','No entries found.',el('tr','',body)).colSpan=9;
+for(const d of list){const tr=el('tr','',body);vals(d).slice(0,6).forEach((v,n)=>{const td=el('td',v,tr);if(n===2&&d.full){const b=el('button','Show',td);b.onclick=()=>{const open=b.textContent==='Show';td.firstChild.textContent=open?d.full:d.aad;b.textContent=open?'Hide':'Show'}}});
+const st=el('td','',tr);el('span',d.status,st,'badge');el('button',d.status==='Pending'?'Mark Completed':'Mark Pending',st).onclick=()=>{d.status=d.status==='Pending'?'Completed':'Pending';persist();table()};
+el('td',d.fee??20,tr);const act=el('td','',tr);el('button','Original Slip',act,'slip').onclick=()=>open_(d);
+el('button',d.ack?'View Ack Slip':'Attach Ack Slip',act).onclick=()=>{if(d.ack)window.open(URL.createObjectURL(d.ack),'_blank');else{ackFor=d;$('ackf').click()}};
+el('button','Delete',act).onclick=()=>{if(confirm('Delete this entry permanently?')){hist.splice(hist.indexOf(d),1);persist();refresh()}}}}
+$('ackf').onchange=e=>{const f=e.target.files[0];if(f&&ackFor){ackFor.ack=f;persist();table()}e.target.value=''};
+[...COLS,'Action'].forEach((c,n)=>{const th=el('th',n<8?c+' ↕':c,$('th'));if(n<8)th.onclick=()=>{dir=sortBy===n?-dir:1;sortBy=n;table()}});
+$('q').oninput=table;
+const rows=()=>[COLS,...visible().map(d=>vals(d).map(v=>/^[=+\-@]/.test(v)?"'"+v:v))];
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const k=b.dataset.x;
+if(k==='pdf')return window.print();
+if(k==='copy')return navigator.clipboard.writeText(rows().map(r=>r.join('\t')).join('\n')).then(()=>alert('Table copied'),()=>alert('Could not copy'));
+if(k==='csv')return down(new Blob(['\ufeff'+rows().map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv'}),'entries.csv');
+if(!window.XLSX)return alert('Excel export needs an internet connection. Use CSV instead.');
+const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows()),'Entries');XLSX.writeFile(wb,'entries.xlsx')});
+show('home');table();
+db.then(x=>{const r=x.transaction('kv').objectStore('kv').get('hist');r.onsuccess=()=>{hist.push(...(r.result||[]));ready=true;refresh()};r.onerror=fail}).catch(()=>{ready=true;fail()});
+</script></body></html>
